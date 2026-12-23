@@ -13,7 +13,7 @@ _A small module for displaying and controlling the current time of day._
 - Darkness link toggle and Player visibility controls are in Scene Config.
 - Date display uses the core Foundry calendar API (and will pick up calendar data automatically from your game system or module calendar).
 - Click the time to hide/show the date.
-- Click the date to open an available calendar UI (Calendaria or PF2e World Clock).
+- Click the date to open an available calendar UI (Calendaria or the PF2e/SF2e World Clock).
 - Shift-click the time to toggle the realtime clock, if provided and enabled by a module.
 
 Video overview: (somewhat out of date now, but it covers the main bits :) [https://www.youtube.com/watch?v=XShiobMvatE](https://www.youtube.com/watch?v=XShiobMvatE)
@@ -37,7 +37,7 @@ For each scene, you can choose how much of the display can be seen by Players, a
 ![Scene_Config](doc/Scene_Config.webp)
 ![Darkness_Link](doc/Darkness_Link.gif)
 
-SmallTime uses Foundry's core calendar API for date display, and can pick up additional date/time/calendar data supplied by game systems or modules. Clicking the time toggles the date tray. Clicking the date opens the most relevant available calendar UI (for example, Calendaria's calendar view, or PF2e's World Clock).
+SmallTime uses Foundry's core calendar API for date display, and can pick up additional date/time/calendar data supplied by game systems or modules. Clicking the time toggles the date tray. Clicking the date opens the most relevant available calendar UI (for example, Calendaria's calendar view, or the PF2e/SF2e World Clock).
 
 ![About_Time_Integration](doc/About_Time_Integration.gif)
 

@@ -603,8 +603,14 @@ export class Helpers {
     return displayObj.hours + ':' + displayObj.minutes;
   }
 
+  // Starfinder 2e is built from the PF2e codebase: it shares the game.pf2e and CONFIG.PF2E
+  // namespaces, but registers its settings and flags under its own system ID.
+  static isPF2eFamilySystem() {
+    return ['pf2e', 'sf2e'].includes(game.system?.id);
+  }
+
   static getPF2eWorldClockSecondsOfDay() {
-    if (game.system?.id !== 'pf2e') return null;
+    if (!Helpers.isPF2eFamilySystem()) return null;
 
     const worldTime = game.pf2e?.worldClock?.worldTime;
     if (!worldTime) return null;
@@ -918,7 +924,7 @@ export class Helpers {
   }
 
   static getPF2eDateParts() {
-    if (game.system?.id !== 'pf2e') return null;
+    if (!Helpers.isPF2eFamilySystem()) return null;
 
     const worldClock = game.pf2e?.worldClock;
     const worldTime = worldClock?.worldTime;
@@ -1021,7 +1027,7 @@ export class Helpers {
       }
     }
 
-    if (game.system?.id === 'pf2e' && game.pf2e?.worldClock) {
+    if (Helpers.isPF2eFamilySystem() && game.pf2e?.worldClock) {
       const localizedWorldClockLabel = game.i18n.has('PF2E.WorldClock.Title')
         ? game.i18n.localize('PF2E.WorldClock.Title')
         : game.i18n.localize('PF2E.SETTINGS.WorldClock.Name');
@@ -1110,13 +1116,13 @@ export class Helpers {
   }
 
   static isPF2eDarknessSyncActive(scene = canvas.scene ?? game.scenes.viewed) {
-    if (game.system?.id !== 'pf2e' || !scene) return false;
+    if (!Helpers.isPF2eFamilySystem() || !scene) return false;
 
-    const sceneSetting = scene.getFlag?.('pf2e', 'syncDarkness');
+    const sceneSetting = scene.getFlag?.(game.system.id, 'syncDarkness');
     if (sceneSetting === true || sceneSetting === 'enabled') return true;
     if (sceneSetting === false || sceneSetting === 'disabled') return false;
 
-    const pf2eWorldClock = game.settings.get('pf2e', 'worldClock');
+    const pf2eWorldClock = game.settings.get(game.system.id, 'worldClock');
     if (pf2eWorldClock && typeof pf2eWorldClock.syncDarkness === 'boolean') {
       return pf2eWorldClock.syncDarkness;
     }
@@ -1165,7 +1171,7 @@ export class Helpers {
       return true;
     }
 
-    if (game.system?.id === 'pf2e') {
+    if (Helpers.isPF2eFamilySystem()) {
       const worldClock = game.pf2e?.worldClock;
       if (worldClock?.render instanceof Function) {
         worldClock.render(true);
@@ -1201,7 +1207,7 @@ export class Helpers {
   }
 
   static getPF2eWorldClockFormattedDate() {
-    if (game.system?.id !== 'pf2e') return null;
+    if (!Helpers.isPF2eFamilySystem()) return null;
 
     const worldClock = game.pf2e?.worldClock;
     const worldTime = worldClock?.worldTime;
